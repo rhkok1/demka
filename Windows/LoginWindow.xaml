@@ -1,0 +1,215 @@
+<Window x:Class="TransportCompanyApp.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Транспортная компания - Авторизация"
+        Height="900" Width="600"
+        MinHeight="900" MinWidth="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <Style x:Key="InputFieldStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+        </Style>
+
+        <Style x:Key="PasswordFieldStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                Padding="20,10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1976D2"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#0D47A1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#BDBDBD"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SmallButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="#757575"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#616161"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F5F5F5">
+        <Border Background="White"
+                CornerRadius="10"
+                Margin="30"
+                Padding="30">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20"
+                                  Color="#CCCCCC"
+                                  ShadowDepth="2"
+                                  Opacity="0.5"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <TextBlock Grid.Row="0"
+                           Text="Авторизация"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"
+                           Foreground="#333333"/>
+
+                <!-- Поля логин/пароль -->
+                <StackPanel Grid.Row="1">
+                    <TextBlock Text="Логин *" Style="{StaticResource LabelStyle}" Height="16"/>
+                    <TextBox x:Name="LoginTextBox"
+                             Style="{StaticResource InputFieldStyle}"
+                             TabIndex="0"
+                             MaxLength="50"/>
+
+                    <TextBlock Text="Пароль *" Style="{StaticResource LabelStyle}"/>
+                    <PasswordBox x:Name="PasswordBox"
+                                 Style="{StaticResource PasswordFieldStyle}"
+                                 TabIndex="1"
+                                 MaxLength="50"/>
+                </StackPanel>
+
+                <!-- Капча: пазл -->
+                <Border Grid.Row="2"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10"
+                        Margin="0,5,0,15"
+                        Background="#FAFAFA">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Капча: соберите изображение"
+                                       FontSize="13"
+                                       FontWeight="Medium"
+                                       Foreground="#555555"
+                                       VerticalAlignment="Center"
+                                       DockPanel.Dock="Left"/>
+                            <Button Content="↺ Обновить"
+                                    Style="{StaticResource SmallButtonStyle}"
+                                    HorizontalAlignment="Right"
+                                    Click="RefreshCaptcha_Click"
+                                    DockPanel.Dock="Right"/>
+                        </DockPanel>
+
+                        <!-- Исходное изображение (эталон, маленький) -->
+                        <TextBlock Text="Образец:"
+                                   FontSize="11"
+                                   Foreground="#888"
+                                   Margin="0,0,0,3"/>
+                        <Border BorderBrush="#CCCCCC" BorderThickness="1" HorizontalAlignment="Left">
+                            <Canvas x:Name="SourceCanvas" Width="120" Height="80" Background="White"/>
+                        </Border>
+
+                        <TextBlock Text="Перетащите фрагменты на поле:"
+                                   FontSize="11"
+                                   Foreground="#888"
+                                   Margin="0,8,0,3"/>
+
+                        <!-- Фрагменты для перетаскивания -->
+                        <ItemsControl x:Name="PiecesPanel">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+
+                        <!-- Поле сборки -->
+                        <TextBlock Text="Поле сборки:"
+                                   FontSize="11"
+                                   Foreground="#888"
+                                   Margin="0,8,0,3"/>
+                        <Border BorderBrush="#2196F3" BorderThickness="1" HorizontalAlignment="Left">
+                            <Canvas x:Name="AssemblyCanvas"
+                                    Width="240" Height="160"
+                                    Background="#E3F2FD"
+                                    AllowDrop="True"
+                                    Drop="AssemblyCanvas_Drop"
+                                    DragOver="AssemblyCanvas_DragOver"/>
+                        </Border>
+
+                        <!-- Статус капчи -->
+                        <TextBlock x:Name="CaptchaStatusText"
+                                   FontSize="12"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Кнопка войти -->
+                <Button Grid.Row="3"
+                        x:Name="LoginButton"
+                        Content="Войти"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        TabIndex="2"
+                        Click="LoginButton_Click"
+                        IsDefault="True"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

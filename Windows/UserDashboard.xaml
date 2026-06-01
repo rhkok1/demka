@@ -1,0 +1,233 @@
+<Window x:Class="TransportCompanyApp.Windows.UserDashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Транспортная компания - Рабочий стол"
+        Height="600" Width="800"
+        MinHeight="450" MinWidth="650"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль строк DataGrid -->
+        <Style TargetType="DataGridRow">
+            <Setter Property="Height" Value="32"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E3F2FD"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#BBDEFB"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#1565C0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="#1976D2"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0"
+                Background="#4CAF50"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Рабочий стол пользователя"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock x:Name="UserInfoTextBlock"
+                               FontSize="13"
+                               Foreground="#C8E6C9"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Сменить пароль"
+                        Background="#388E3C"
+                        Foreground="White"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="ChangePasswordButton_Click"/>
+
+                <Button Grid.Column="2"
+                        Content="Выход"
+                        Background="#F44336"
+                        Foreground="White"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="LogoutButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Основная область -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок секции -->
+            <TextBlock Grid.Row="0"
+                       Text="Транспортные средства"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="#333333"
+                       Margin="0,0,0,10"/>
+
+            <!-- Панель фильтра -->
+            <Border Grid.Row="1"
+                    Background="White"
+                    CornerRadius="6"
+                    Padding="12,10"
+                    Margin="0,0,0,10">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Color="#CCCCCC" ShadowDepth="1" Opacity="0.4"/>
+                </Border.Effect>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Поиск:"
+                               VerticalAlignment="Center"
+                               FontSize="13"
+                               Margin="0,0,8,0"/>
+                    <TextBox x:Name="SearchBox"
+                             Width="220"
+                             Height="30"
+                             FontSize="13"
+                             Padding="6,4"
+                             VerticalContentAlignment="Center"
+                             TextChanged="SearchBox_TextChanged"/>
+                    <TextBlock Text="Статус:"
+                               VerticalAlignment="Center"
+                               FontSize="13"
+                               Margin="16,0,8,0"/>
+                    <ComboBox x:Name="StatusFilterCombo"
+                              Width="140"
+                              Height="30"
+                              FontSize="13"
+                              SelectionChanged="StatusFilter_Changed"/>
+                    <Button Content="↺ Обновить"
+                            Height="30"
+                            Padding="12,4"
+                            Margin="16,0,0,0"
+                            Background="#42A5F5"
+                            Foreground="White"
+                            FontSize="13"
+                            Cursor="Hand"
+                            BorderThickness="0"
+                            Click="RefreshButton_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="4"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#1E88E5"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Таблица транспортных средств -->
+            <Border Grid.Row="2"
+                    CornerRadius="6"
+                    ClipToBounds="True">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Color="#CCCCCC" ShadowDepth="1" Opacity="0.4"/>
+                </Border.Effect>
+                <DataGrid x:Name="VehiclesDataGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#E0E0E0"
+                          BorderThickness="0"
+                          RowHeaderWidth="0"
+                          FontSize="13"
+                          Background="White"
+                          AlternatingRowBackground="#F9FAFB"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding vehicle_id}"
+                                            Width="50"/>
+                        <DataGridTextColumn Header="Гос. номер"
+                                            Binding="{Binding license_plate}"
+                                            Width="110"/>
+                        <DataGridTextColumn Header="Модель"
+                                            Binding="{Binding model}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Грузоподъёмность (кг)"
+                                            Binding="{Binding capacity_weight, StringFormat={}{0:N0}}"
+                                            Width="160"/>
+                        <DataGridTextColumn Header="Объём (м³)"
+                                            Binding="{Binding capacity_volume, StringFormat={}{0:N1}}"
+                                            Width="90"/>
+                        <DataGridTextColumn Header="Статус"
+                                            Binding="{Binding Vehicle_Status.status_name}"
+                                            Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Строка статуса -->
+            <TextBlock x:Name="StatusTextBlock"
+                       Grid.Row="3"
+                       FontSize="12"
+                       Foreground="#888888"
+                       Margin="0,8,0,0"/>
+        </Grid>
+    </Grid>
+</Window>
